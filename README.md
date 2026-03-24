@@ -15,6 +15,30 @@
 The main method is called "deduplicate" and resideds in service/Deduplicator.
 The configuation of the project is defined in pom.xml.
 
+## Shell environment and running from the command line
+
+**Prerequisites:**
+- Java 8 or later
+- Maven (`mvn`) in your PATH
+
+**Run from the shell:**
+
+```bash
+# Build and run with default input (data/leads.json)
+./run.sh
+
+# Build and run with a custom input file
+./run.sh path/to/your/leads.json
+```
+
+Or using Maven directly:
+
+```bash
+mvn compile exec:java -Dexec.args="data/leads.json"
+```
+
+**Output:** Deduplicated records are written to `data/leads_out.json`. Change logs are written to `logs/`.
+
 <p align="center">
   <img src="data/changeLog.png" width="350"  alt="Example of diffLogger output"/>
   <figcaption>Example of diffLogger output</figcaption>
